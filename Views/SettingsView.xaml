@@ -1,0 +1,1054 @@
+<UserControl x:Class="ApiCargo.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:policy="clr-namespace:ApiCargo.Helpers"
+             xmlns:l10n="clr-namespace:ApiCargo.Resources"
+             mc:Ignorable="d"
+             d:DesignHeight="760"
+             d:DesignWidth="1180"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True"
+             TextOptions.TextFormattingMode="Display"
+             TextOptions.TextRenderingMode="ClearType"
+             TextOptions.TextHintingMode="Fixed">
+    <UserControl.Resources>
+        <Style x:Key="SettingsCardStyle" TargetType="Border" BasedOn="{StaticResource AppCardStyle}">
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0,0,0,16"/>
+        </Style>
+
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource PageTitleTextStyle}">
+            <Setter Property="FontSize" Value="20"/>
+        </Style>
+
+        <Style x:Key="CardTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource SectionTitleTextStyle}">
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource FieldLabelTextStyle}">
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+
+        <Style x:Key="FieldHintStyle" TargetType="TextBlock" BasedOn="{StaticResource FieldHintTextStyle}"/>
+
+        <Style x:Key="SettingsTabItemStyle" TargetType="TabItem" BasedOn="{StaticResource {x:Type TabItem}}">
+            <Setter Property="Margin" Value="0,0,10,14"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="{StaticResource PrimaryBgBrush}" Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource SettingsCardStyle}" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="260"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="{Binding SettingsTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                               Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock Text="{Binding SettingsIntro, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                               Style="{StaticResource FieldHintStyle}"
+                               Margin="0,10,0,0"/>
+                </StackPanel>
+
+                <Border Grid.Column="1"
+                        Background="{StaticResource PrimaryBgBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource SmallRadius}"
+                        Padding="14,12"
+                        HorizontalAlignment="Stretch">
+                    <StackPanel>
+                        <TextBlock Text="{Binding SoftwareVersion, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   FontSize="12"/>
+                        <TextBlock x:Name="TxtVersion"
+                                   Foreground="{StaticResource PrimaryTextBrush}"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Margin="0,4,0,8"/>
+                        <TextBlock Text="{Binding RestartApiCargoHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                   Style="{StaticResource FieldHintStyle}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ItemContainerStyle="{StaticResource SettingsTabItemStyle}">
+            <TabItem Header="{Binding SettingsTabGeneral, Source={x:Static l10n:LocalizedStrings.Instance}}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid HorizontalAlignment="Center" MaxWidth="980" Margin="8,16,8,16">
+                        <StackPanel x:Name="PanelGeneralSettings">
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding AppExperienceTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource CardTitleStyle}"/>
+                                    <Grid Margin="0,16,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                            <TextBlock Text="{Binding LanguageLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <ComboBox x:Name="CmbLanguage"
+                                                      MinWidth="180"
+                                                      HorizontalAlignment="Left"
+                                                      SelectionChanged="CmbLanguage_OnSelectionChanged">
+                                                <ComboBoxItem Content="{Binding LanguageZh, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="zh-CN"/>
+                                                <ComboBoxItem Content="{Binding LanguageEn, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="en-US"/>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding RunAtStartup, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <CheckBox x:Name="ChkRunAtStartup"
+                                                      Content="{Binding RunAtStartup, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                      Checked="ChkRunAtStartup_OnChanged"
+                                                      Unchecked="ChkRunAtStartup_OnChanged"/>
+                                        </StackPanel>
+
+                                        <Border Grid.Row="1"
+                                                Grid.ColumnSpan="2"
+                                                Margin="0,18,0,0"
+                                                Background="{StaticResource PrimaryBgBrush}"
+                                                BorderBrush="{StaticResource BorderBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="{StaticResource SmallRadius}"
+                                                Padding="16">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding WindowBehaviorTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                           Style="{StaticResource CardTitleStyle}"/>
+                                                <TextBlock Text="{Binding WindowBehaviorHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                           Style="{StaticResource FieldHintStyle}"
+                                                           Margin="0,6,0,12"/>
+                                                <CheckBox x:Name="ChkCloseRemember"
+                                                          Content="{Binding CloseDontAskAgain, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                          Checked="CloseBehavior_OnChanged"
+                                                          Unchecked="CloseBehavior_OnChanged"
+                                                          Margin="0,0,0,10"/>
+                                                <TextBlock Text="{Binding DefaultCloseActionLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                           Style="{StaticResource FieldLabelStyle}"/>
+                                                <ComboBox x:Name="CmbCloseAction"
+                                                          Width="220"
+                                                          HorizontalAlignment="Left"
+                                                          SelectionChanged="CloseAction_OnSelectionChanged">
+                                                    <ComboBoxItem Content="{Binding CloseOptionMinimizeToTray, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="MinimizeToTray"/>
+                                                    <ComboBoxItem Content="{Binding CloseOptionExit, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="Exit"/>
+                                                </ComboBox>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding ProxyNetworkTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource CardTitleStyle}"/>
+
+                                    <Grid Margin="0,16,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Text="{Binding ServicePort, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                   Style="{StaticResource FieldLabelStyle}"
+                                                   Grid.ColumnSpan="2"/>
+                                        <TextBox x:Name="TxtPort"
+                                                 Grid.Row="1"
+                                                 Style="{StaticResource RoundedInputStyle}"
+                                                 Margin="0,0,12,0"/>
+                                        <Button x:Name="BtnSavePort"
+                                                Grid.Row="1"
+                                                Grid.Column="1"
+                                                Content="{Binding Save, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                Click="BtnSavePort_OnClick"
+                                                Padding="12,8"/>
+                                    </Grid>
+
+                                    <Grid Margin="0,16,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="240"/>
+                                            <ColumnDefinition Width="160"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding TimeoutSecondsLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                   Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtTimeoutSeconds"
+                                                 Grid.Column="1"
+                                                 Width="120"
+                                                 HorizontalAlignment="Left"
+                                                 Style="{StaticResource RoundedInputStyle}"
+                                                 LostFocus="TxtTimeoutSeconds_OnLostFocus"/>
+                                    </Grid>
+
+                                    <UniformGrid Columns="2" Margin="0,16,0,0">
+                                        <CheckBox x:Name="ChkTimeoutEnabled"
+                                                  Content="{Binding TimeoutEnabledLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Checked="RoutingMode_OnChanged"
+                                                  Unchecked="RoutingMode_OnChanged"
+                                                  Margin="0,0,12,8"/>
+                                        <CheckBox x:Name="ChkTimeoutRetry"
+                                                  Checked="RoutingMode_OnChanged"
+                                                  Unchecked="RoutingMode_OnChanged"
+                                                  Margin="0,0,0,8"/>
+                                        <CheckBox x:Name="ChkAutoFailover"
+                                                  Content="{Binding AutoFailover, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Checked="RoutingMode_OnChanged"
+                                                  Unchecked="RoutingMode_OnChanged"
+                                                  Margin="0,0,12,8"/>
+                                        <CheckBox x:Name="ChkSkipSsl"
+                                                  Content="{Binding SkipSslCertificateValidationLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Checked="ChkSkipSsl_OnChanged"
+                                                  Unchecked="ChkSkipSsl_OnChanged"
+                                                  Margin="0,0,0,8"/>
+                                        <CheckBox x:Name="ChkWhitelistEnabled"
+                                                  Content="{Binding WhitelistEnabledLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Checked="ChkWhitelist_OnChanged"
+                                                  Unchecked="ChkWhitelist_OnChanged"
+                                                  Margin="0,0,12,0"/>
+                                    </UniformGrid>
+
+                                    <TextBlock Text="{Binding SkipSslCertificateValidationWarning, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,10,0,0"/>
+                                    <TextBlock Text="{Binding WhitelistEnabledWarning, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{Binding SettingsTabRouting, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                     Visibility="{x:Static policy:RetailUiPolicy.AdvancedOnlyVisibility}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid HorizontalAlignment="Center" MaxWidth="1040" Margin="8,16,8,16">
+                        <StackPanel x:Name="PanelRoutingSettings">
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding RoutingModeTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource CardTitleStyle}"/>
+                                    <TextBlock Text="{Binding RoutingModeHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,6,0,14"/>
+
+                                    <TextBlock Text="{Binding DefaultRoutingStrategyLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldLabelStyle}"/>
+                                    <ComboBox x:Name="CmbDefaultRoutingStrategy"
+                                              Width="220"
+                                              HorizontalAlignment="Left"
+                                              SelectionChanged="CmbDefaultRoutingStrategy_OnSelectionChanged"
+                                              Margin="0,0,0,16">
+                                        <ComboBoxItem Content="{Binding RoutingStrategyBalanced, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="Balanced"/>
+                                        <ComboBoxItem Content="{Binding RoutingStrategyCostFirst, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="CostFirst"/>
+                                        <ComboBoxItem Content="{Binding RoutingStrategyQualityFirst, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="QualityFirst"/>
+                                        <ComboBoxItem Content="{Binding RoutingStrategySpeedFirst, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="SpeedFirst"/>
+                                        <ComboBoxItem Content="{Binding RoutingStrategyValue, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="Value"/>
+                                        <ComboBoxItem Content="{Binding RoutingStrategyBestMatch, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="BestMatch"/>
+                                        <ComboBoxItem Content="{Binding RoutingStrategyShuffle, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="Shuffle"/>
+                                        <ComboBoxItem Content="{Binding RoutingStrategyLeastBusy, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="LeastBusy"/>
+                                        <ComboBoxItem Content="{Binding RoutingStrategyRateLimitAware, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="RateLimitAware"/>
+                                    </ComboBox>
+
+                                    <UniformGrid Columns="2">
+                                        <CheckBox x:Name="ChkLoadBalance"
+                                                  Content="{Binding LoadBalance, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  ToolTip="{Binding LoadBalanceHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Checked="RoutingMode_OnChanged"
+                                                  Unchecked="RoutingMode_OnChanged"
+                                                  Margin="0,0,12,10"/>
+                                        <CheckBox x:Name="ChkStableRouting"
+                                                  Content="{Binding StableRouting, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Checked="RoutingMode_OnChanged"
+                                                  Unchecked="RoutingMode_OnChanged"
+                                                  Margin="0,0,0,10"/>
+                                        <CheckBox x:Name="ChkSimpleRouting"
+                                                  Content="{Binding SimpleRouting, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Checked="RoutingMode_OnChanged"
+                                                  Unchecked="RoutingMode_OnChanged"
+                                                  Margin="0,0,12,10"/>
+                                        <CheckBox x:Name="ChkUsePriorityWithRouting"
+                                                  Content="{Binding UsePriorityWithRouting, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Checked="RoutingMode_OnChanged"
+                                                  Unchecked="RoutingMode_OnChanged"
+                                                  Margin="0,0,0,10"/>
+                                        <CheckBox x:Name="ChkRoutingOverridesClientModel"
+                                                  Content="{Binding RoutingOverridesClientModel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  ToolTip="{Binding RoutingOverridesClientModelToolTip, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Checked="RoutingMode_OnChanged"
+                                                  Unchecked="RoutingMode_OnChanged"
+                                                  Margin="0,0,12,10"/>
+                                        <CheckBox x:Name="ChkEnableRoutingLogs"
+                                                  Content="{Binding EnableRoutingLogsLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Checked="ChkEnableRoutingLogs_OnChanged"
+                                                  Unchecked="ChkEnableRoutingLogs_OnChanged"
+                                                  Margin="0,0,0,10"/>
+                                    </UniformGrid>
+
+                                    <TextBlock Text="{Binding EnableRoutingLogsWarning, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,0,0,14"/>
+
+                                    <TextBlock Text="{Binding ModelFallbackChainLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldLabelStyle}"/>
+                                    <TextBox x:Name="TxtModelFallbackChain"
+                                             Style="{StaticResource RoundedInputStyle}"
+                                             LostFocus="TxtModelFallbackChain_OnLostFocus"
+                                             ToolTip="{Binding ModelFallbackChainHint, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                    <TextBlock Text="{Binding ModelFallbackChainHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding RoutingWeightsTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource CardTitleStyle}"/>
+                                    <TextBlock Text="{Binding RoutingWeightsHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,6,0,12"/>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                            <TextBlock Text="{Binding RoutingPresetNameLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <TextBox x:Name="TxtRoutingPresetName"
+                                                     Style="{StaticResource RoundedInputStyle}"
+                                                     Margin="0,0,0,12"
+                                                     LostFocus="RoutingPresetMetadata_OnLostFocus"/>
+
+                                            <TextBlock Text="{Binding RoutingPresetDescriptionLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <TextBox x:Name="TxtRoutingPresetDescription"
+                                                     Style="{StaticResource RoundedInputStyle}"
+                                                     AcceptsReturn="True"
+                                                     TextWrapping="Wrap"
+                                                     MinHeight="92"
+                                                     LostFocus="RoutingPresetMetadata_OnLostFocus"/>
+                                            <TextBlock Text="{Binding RoutingPresetDescriptionHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                       Style="{StaticResource FieldHintStyle}"
+                                                       Margin="0,6,0,0"/>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding RoutingPresetsTitle, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <WrapPanel Margin="0,0,0,12">
+                                                <Button x:Name="BtnRoutingPresetDefault" Content="{Binding RoutingPresetDefault, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="default" Click="RoutingPreset_OnClick" Padding="10,6" Margin="0,0,8,8"/>
+                                                <Button x:Name="BtnRoutingPresetQuality" Content="{Binding RoutingPresetQuality, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="quality" Click="RoutingPreset_OnClick" Padding="10,6" Margin="0,0,8,8"/>
+                                                <Button x:Name="BtnRoutingPresetSpeed" Content="{Binding RoutingPresetSpeed, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="speed" Click="RoutingPreset_OnClick" Padding="10,6" Margin="0,0,8,8"/>
+                                                <Button x:Name="BtnRoutingPresetCost" Content="{Binding RoutingPresetCost, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="cost" Click="RoutingPreset_OnClick" Padding="10,6" Margin="0,0,8,8"/>
+                                                <Button x:Name="BtnRoutingPresetReliable" Content="{Binding RoutingPresetReliable, Source={x:Static l10n:LocalizedStrings.Instance}}" Tag="reliable" Click="RoutingPreset_OnClick" Padding="10,6" Margin="0,0,8,8"/>
+                                            </WrapPanel>
+
+                                            <WrapPanel>
+                                                <Button x:Name="BtnRoutingPresetImport" Content="{Binding Import, Source={x:Static l10n:LocalizedStrings.Instance}}" Click="BtnRoutingPresetImport_OnClick" Padding="10,6" Margin="0,0,8,0"/>
+                                                <Button x:Name="BtnRoutingPresetExport" Content="{Binding Export, Source={x:Static l10n:LocalizedStrings.Instance}}" Click="BtnRoutingPresetExport_OnClick" Padding="10,6"/>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Margin="0,18,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="140"/>
+                                            <ColumnDefinition Width="24"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="140"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Text="{Binding RoutingWeightTaskFitLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtRoutingWeightTaskFit" Grid.Column="1" Style="{StaticResource RoundedInputStyle}" Margin="0,0,0,10" LostFocus="RoutingWeights_OnLostFocus"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding RoutingWeightQualityLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtRoutingWeightQuality" Grid.Column="4" Style="{StaticResource RoundedInputStyle}" Margin="0,0,0,10" LostFocus="RoutingWeights_OnLostFocus"/>
+
+                                        <TextBlock Grid.Row="1" Text="{Binding RoutingWeightReliabilityLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtRoutingWeightReliability" Grid.Row="1" Grid.Column="1" Style="{StaticResource RoundedInputStyle}" Margin="0,0,0,10" LostFocus="RoutingWeights_OnLostFocus"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding RoutingWeightDeliveryLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtRoutingWeightDelivery" Grid.Row="1" Grid.Column="4" Style="{StaticResource RoundedInputStyle}" Margin="0,0,0,10" LostFocus="RoutingWeights_OnLostFocus"/>
+
+                                        <TextBlock Grid.Row="2" Text="{Binding RoutingWeightCostLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtRoutingWeightCost" Grid.Row="2" Grid.Column="1" Style="{StaticResource RoundedInputStyle}" Margin="0,0,0,10" LostFocus="RoutingWeights_OnLostFocus"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="3" Text="{Binding RoutingWeightContextLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtRoutingWeightContext" Grid.Row="2" Grid.Column="4" Style="{StaticResource RoundedInputStyle}" Margin="0,0,0,10" LostFocus="RoutingWeights_OnLostFocus"/>
+
+                                        <TextBlock Grid.Row="3" Text="{Binding RoutingWeightLoadLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtRoutingWeightLoad" Grid.Row="3" Grid.Column="1" Style="{StaticResource RoundedInputStyle}" LostFocus="RoutingWeights_OnLostFocus"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="3" Text="{Binding RoutingWeightRpmLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtRoutingWeightRpm" Grid.Row="3" Grid.Column="4" Style="{StaticResource RoundedInputStyle}" LostFocus="RoutingWeights_OnLostFocus"/>
+                                    </Grid>
+                                    <WrapPanel Margin="0,12,0,0">
+                                        <Button x:Name="BtnRefreshProviderModelsNow"
+                                                Content="{Binding RefreshProviderModelsNow, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                Click="BtnRefreshProviderModelsNow_OnClick"
+                                                Padding="12,8"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding RoutingReliabilityCardTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource CardTitleStyle}"/>
+                                    <Grid Margin="0,16,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="240"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="32"/>
+                                            <ColumnDefinition Width="240"/>
+                                            <ColumnDefinition Width="160"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding CooldownTimeSecondsLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtCooldownTime" Grid.Column="1" Width="120" HorizontalAlignment="Left" Style="{StaticResource RoundedInputStyle}" LostFocus="RoutingReliability_OnLostFocus"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding AllowedFailsPerMinuteLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtAllowedFails" Grid.Column="4" Width="120" HorizontalAlignment="Left" Style="{StaticResource RoundedInputStyle}" LostFocus="RoutingReliability_OnLostFocus"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{Binding SettingsTabCache, Source={x:Static l10n:LocalizedStrings.Instance}}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid HorizontalAlignment="Center" MaxWidth="980" Margin="8,16,8,16">
+                        <StackPanel x:Name="PanelCacheSettings">
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding CacheAndAlertTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource CardTitleStyle}"/>
+                                    <TextBlock Text="{Binding CacheBehaviorHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,6,0,12"/>
+
+                                    <CheckBox x:Name="ChkCacheEnabled"
+                                              Content="{Binding CacheEnabledLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                              Checked="ChkCache_OnChanged"
+                                              Unchecked="ChkCache_OnChanged"
+                                              Margin="0,0,0,12"/>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="240"/>
+                                            <ColumnDefinition Width="160"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding CacheTtlMinutesLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtCacheTtl"
+                                                 Grid.Column="1"
+                                                 Width="120"
+                                                 HorizontalAlignment="Left"
+                                                 Style="{StaticResource RoundedInputStyle}"
+                                                 LostFocus="CacheOrAlert_OnLostFocus"/>
+                                    </Grid>
+
+                                    <TextBlock Text="{Binding AlertWebhookUrlLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldLabelStyle}"
+                                               Margin="0,16,0,4"/>
+                                    <TextBox x:Name="TxtAlertWebhook"
+                                             Style="{StaticResource RoundedInputStyle}"
+                                             LostFocus="CacheOrAlert_OnLostFocus"/>
+
+                                    <UniformGrid Columns="2" Margin="0,14,0,0">
+                                        <CheckBox x:Name="ChkAlertOnRateLimit"
+                                                  Content="{Binding AlertOnRateLimitLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Checked="ChkCache_OnChanged"
+                                                  Unchecked="ChkCache_OnChanged"
+                                                  Margin="0,0,12,0"/>
+                                        <CheckBox x:Name="ChkAlertOnCooldown"
+                                                  Content="{Binding AlertOnCooldownLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Checked="ChkCache_OnChanged"
+                                                  Unchecked="ChkCache_OnChanged"/>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding CompressionSettingsTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource CardTitleStyle}"/>
+                                    <CheckBox x:Name="ChkCompressionEnabled"
+                                              Content="{Binding CompressionEnabledLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                              Checked="ChkCompression_OnChanged"
+                                              Unchecked="ChkCompression_OnChanged"
+                                              Margin="0,16,0,12"/>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="240"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="24"/>
+                                            <ColumnDefinition Width="240"/>
+                                            <ColumnDefinition Width="160"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Text="{Binding CompressionThresholdLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtCompressionThreshold" Grid.Column="1" Width="120" HorizontalAlignment="Left" Style="{StaticResource RoundedInputStyle}" LostFocus="Compression_OnLostFocus"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding CompressionMinBlockLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtCompressionMinBlock" Grid.Column="4" Width="120" HorizontalAlignment="Left" Style="{StaticResource RoundedInputStyle}" LostFocus="Compression_OnLostFocus"/>
+
+                                        <TextBlock Grid.Row="1" Text="{Binding CompressionMinSavingsLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,4"/>
+                                        <TextBox x:Name="TxtCompressionMinSavings" Grid.Row="1" Grid.Column="1" Width="120" HorizontalAlignment="Left" Style="{StaticResource RoundedInputStyle}" Margin="0,12,0,0" LostFocus="Compression_OnLostFocus"/>
+                                    </Grid>
+
+                                    <TextBlock Text="{Binding CompressionThresholdHint, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldHintStyle}" Margin="0,8,0,0"/>
+                                    <TextBlock Text="{Binding CompressionMinBlockHint, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldHintStyle}" Margin="0,6,0,0"/>
+                                    <TextBlock Text="{Binding CompressionMinSavingsHint, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldHintStyle}" Margin="0,6,0,0"/>
+
+                                    <CheckBox x:Name="ChkCompressionUseShortRef"
+                                              Content="{Binding CompressionUseShortRefLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                              Checked="ChkCompression_OnChanged"
+                                              Unchecked="ChkCompression_OnChanged"
+                                              Margin="0,14,0,4"/>
+                                    <TextBlock Text="{Binding CompressionUseShortRefHint, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldHintStyle}"/>
+
+                                    <WrapPanel Margin="0,16,0,0">
+                                        <Button x:Name="BtnSaveCompression"
+                                                Content="{Binding Save, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                Click="BtnSaveCompression_OnClick"
+                                                Padding="12,8"
+                                                Margin="0,0,12,0"/>
+                                        <Button x:Name="BtnRestoreCompressionDefault"
+                                                Content="{Binding RestoreDefault, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                Click="BtnRestoreCompressionDefault_OnClick"
+                                                Padding="12,8"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{Binding SettingsTabSecurity, Source={x:Static l10n:LocalizedStrings.Instance}}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid HorizontalAlignment="Center" MaxWidth="980" Margin="8,16,8,16">
+                        <StackPanel>
+                            <StackPanel x:Name="PanelManagementApiSettings">
+                                <Border Style="{StaticResource SettingsCardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding ManagementApiSectionTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                   Style="{StaticResource CardTitleStyle}"/>
+
+                                        <CheckBox x:Name="ChkManagementApiEnabled"
+                                                  Content="{Binding EnableManagementApi, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Margin="0,16,0,8"
+                                                  Checked="ChkManagementApi_OnChanged"
+                                                  Unchecked="ChkManagementApi_OnChanged"/>
+                                        <TextBlock Text="{Binding RestartApiCargoHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                   Style="{StaticResource FieldHintStyle}"
+                                                   Margin="0,0,0,12"/>
+
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Text="{Binding ManagementApiPortLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                       Style="{StaticResource FieldLabelStyle}"
+                                                       Grid.ColumnSpan="2"/>
+                                            <TextBox x:Name="TxtManagementApiPort"
+                                                     Grid.Row="1"
+                                                     Style="{StaticResource RoundedInputStyle}"
+                                                     Margin="0,0,12,0"
+                                                     ToolTip="{Binding ManagementApiPortTooltip, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                            <Button x:Name="BtnSaveManagementApiPort"
+                                                    Grid.Row="1"
+                                                    Grid.Column="1"
+                                                    Content="{Binding Save, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                    Margin="0,0,0,0"
+                                                    Padding="12,8"
+                                                    Click="BtnSaveManagementApiPort_OnClick"/>
+                                        </Grid>
+
+                                        <CheckBox x:Name="ChkManagementApiAuthEnabled"
+                                                  Content="{Binding EnableManagementApiAuth, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Margin="0,16,0,8"
+                                                  Checked="ChkManagementApiAuth_OnChanged"
+                                                  Unchecked="ChkManagementApiAuth_OnChanged"/>
+                                        <TextBlock Text="{Binding EnvVarTokenHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                   Style="{StaticResource FieldHintStyle}"
+                                                   Margin="0,0,0,14"/>
+
+                                        <TextBlock Text="{Binding ManagementApiTokenLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                   Style="{StaticResource FieldLabelStyle}"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox x:Name="TxtManagementApiToken"
+                                                     IsReadOnly="True"
+                                                     Style="{StaticResource RoundedInputStyle}"
+                                                     ToolTip="X-Admin-Token"/>
+                                            <Button x:Name="BtnShowManagementToken"
+                                                    Grid.Column="1"
+                                                    Content="{Binding ShowLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                    Margin="8,0,0,0"
+                                                    Padding="10,6"
+                                                    Click="BtnShowManagementToken_OnClick"/>
+                                            <Button x:Name="BtnCopyManagementToken"
+                                                    Grid.Column="2"
+                                                    Content="{Binding Copy, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                    Margin="6,0,0,0"
+                                                    Padding="10,6"
+                                                    Click="BtnCopyManagementToken_OnClick"/>
+                                            <Button x:Name="BtnRegenerateManagementToken"
+                                                    Grid.Column="3"
+                                                    Content="{Binding RegenerateToken, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                    Margin="6,0,0,0"
+                                                    Padding="10,6"
+                                                    Click="BtnRegenerateManagementToken_OnClick"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding McpSectionTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource CardTitleStyle}"/>
+                                    <WrapPanel Margin="0,16,0,8" VerticalAlignment="Center">
+                                        <Button x:Name="BtnDownloadMcpInstall"
+                                                Content="{Binding McpDownloadScript, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                Padding="12,8"
+                                                Click="BtnDownloadMcpInstall_OnClick"
+                                                Margin="0,0,12,8"/>
+                                        <TextBlock x:Name="TxtMcpStatus"
+                                                   Text="{Binding McpNotInstalled, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                                   Margin="0,0,12,8"/>
+                                        <TextBlock VerticalAlignment="Center" Margin="0,0,0,8">
+                                            <Hyperlink x:Name="LinkMcpDoc"
+                                                       NavigateUri="about:blank"
+                                                       RequestNavigate="HyperlinkMcpDoc_RequestNavigate">
+                                                <Run x:Name="RunMcpViewDoc" Text="{Binding McpViewDoc, Source={x:Static l10n:LocalizedStrings.Instance}, Mode=OneWay}"/>
+                                            </Hyperlink>
+                                        </TextBlock>
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding McpScriptRunHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"/>
+                                    <TextBlock Text="{Binding McpScopeHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel x:Name="PanelLockSettings">
+                                <Border Style="{StaticResource SettingsCardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding LockFeatureLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                   Style="{StaticResource CardTitleStyle}"/>
+                                        <CheckBox x:Name="ChkLockFeatureEnabled"
+                                                  Content="{Binding LockFeatureEnabled, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                  Margin="0,16,0,12"
+                                                  Checked="ChkLockFeature_OnChanged"
+                                                  Unchecked="ChkLockFeature_OnChanged"/>
+
+                                        <StackPanel x:Name="PanelLockSetPassword" Visibility="Collapsed" Margin="0,0,0,8">
+                                            <TextBlock Text="{Binding SetPassword, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <PasswordBox x:Name="TxtSetPassword" Style="{StaticResource RoundedPasswordStyle}" Margin="0,0,0,8"/>
+                                            <TextBlock Text="{Binding ConfirmPassword, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <PasswordBox x:Name="TxtConfirmPassword" Style="{StaticResource RoundedPasswordStyle}" Margin="0,0,0,10"/>
+                                            <Button x:Name="BtnSetPassword"
+                                                    Content="{Binding SetPasswordButton, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                    Click="BtnSetPassword_OnClick"
+                                                    Padding="12,8"
+                                                    HorizontalAlignment="Left"/>
+                                        </StackPanel>
+
+                                        <StackPanel x:Name="PanelLockChangePassword" Visibility="Collapsed">
+                                            <TextBlock Text="{Binding ChangePassword, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <PasswordBox x:Name="TxtOldPassword" Style="{StaticResource RoundedPasswordStyle}" Margin="0,0,0,8"/>
+                                            <TextBlock Text="{Binding NewPassword, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <PasswordBox x:Name="TxtNewPassword" Style="{StaticResource RoundedPasswordStyle}" Margin="0,0,0,8"/>
+                                            <TextBlock Text="{Binding ConfirmPassword, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <PasswordBox x:Name="TxtNewPasswordConfirm" Style="{StaticResource RoundedPasswordStyle}" Margin="0,0,0,10"/>
+                                            <Button x:Name="BtnChangePassword"
+                                                    Content="{Binding SetPasswordButton, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                    Click="BtnChangePassword_OnClick"
+                                                    Padding="12,8"
+                                                    HorizontalAlignment="Left"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{Binding SettingsTabData, Source={x:Static l10n:LocalizedStrings.Instance}}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid HorizontalAlignment="Center" MaxWidth="980" Margin="8,16,8,16">
+                        <StackPanel x:Name="PanelDataSettings">
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel x:Name="PanelMemoryBank">
+                                    <TextBlock Text="{Binding MemoryBankTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource CardTitleStyle}"/>
+                                    <TextBlock Text="{Binding MemoryBankWarning, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,8,0,0"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="TxtMemoryBankMultiUser"
+                                               Text="{Binding MemoryBankMultiUserHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Foreground="{StaticResource WarningBrush}"
+                                               Margin="0,8,0,0"
+                                               TextWrapping="Wrap"
+                                               Visibility="Collapsed"/>
+                                    <TextBlock x:Name="TxtMemoryBankPendingAck"
+                                               Text="{Binding MemoryBankPendingAck, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Foreground="{StaticResource ErrorBrush}"
+                                               Margin="0,8,0,0"
+                                               TextWrapping="Wrap"
+                                               Visibility="Collapsed"/>
+                                    <Button x:Name="BtnMemoryBankAckRisk"
+                                            Content="{Binding MemoryBankAckRiskButton, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                            Click="BtnMemoryBankAckRisk_OnClick"
+                                            Padding="12,8"
+                                            HorizontalAlignment="Left"
+                                            Margin="0,0,0,10"
+                                            Visibility="Collapsed"/>
+                                    <CheckBox x:Name="ChkMemoryBank"
+                                              Content="{Binding MemoryBankEnableLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                              Margin="0,4,0,10"
+                                              Checked="ChkMemoryBank_OnChanged"
+                                              Unchecked="ChkMemoryBank_OnChanged"/>
+                                    <TextBlock Text="{Binding MemoryBankRetrievalModelsLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldLabelStyle}"/>
+                                    <TextBox x:Name="TxtMemoryBankModels"
+                                             Style="{StaticResource RoundedInputStyle}"
+                                             Margin="0,0,0,10"
+                                             LostFocus="TxtMemoryBankNumericOrModels_OnLostFocus"/>
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,8">
+                                            <TextBlock Text="{Binding MemoryBankRetainDaysLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <TextBox x:Name="TxtMemoryBankRetainDays"
+                                                     Style="{StaticResource RoundedInputStyle}"
+                                                     LostFocus="TxtMemoryBankNumericOrModels_OnLostFocus"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,8">
+                                            <TextBlock Text="{Binding MemoryBankMaxPerDayLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <TextBox x:Name="TxtMemoryBankMaxPerDay"
+                                                     Style="{StaticResource RoundedInputStyle}"
+                                                     LostFocus="TxtMemoryBankNumericOrModels_OnLostFocus"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,12,0">
+                                            <TextBlock Text="{Binding MemoryBankSnippetCharsLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <TextBox x:Name="TxtMemoryBankSnippetChars"
+                                                     Style="{StaticResource RoundedInputStyle}"
+                                                     LostFocus="TxtMemoryBankNumericOrModels_OnLostFocus"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,0,0">
+                                            <TextBlock Text="{Binding MemoryBankInjectionCharsLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <TextBox x:Name="TxtMemoryBankInjectionChars"
+                                                     Style="{StaticResource RoundedInputStyle}"
+                                                     LostFocus="TxtMemoryBankNumericOrModels_OnLostFocus"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                            <TextBlock Text="{Binding MemoryBankInjectionEntriesLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <TextBox x:Name="TxtMemoryBankInjectionEntries"
+                                                     Style="{StaticResource RoundedInputStyle}"
+                                                     LostFocus="TxtMemoryBankNumericOrModels_OnLostFocus"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="0,0,0,0">
+                                            <TextBlock Text="{Binding MemoryBankInjectIfMessagesAtMostLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                            <TextBox x:Name="TxtMemoryBankInjectIfMessagesAtMost"
+                                                     Style="{StaticResource RoundedInputStyle}"
+                                                     LostFocus="TxtMemoryBankNumericOrModels_OnLostFocus"/>
+                                            <TextBlock Text="{Binding MemoryBankInjectIfMessagesAtMostHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                       Style="{StaticResource FieldHintStyle}"
+                                                       Margin="0,4,0,0"
+                                                       TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <TextBlock Text="{Binding MemoryBankRetrievalModeLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldLabelStyle}"
+                                               Margin="0,8,0,0"/>
+                                    <ComboBox x:Name="CmbMemoryBankRetrievalMode"
+                                              Margin="0,0,0,8"
+                                              SelectionChanged="CmbMemoryBankRetrievalMode_OnSelectionChanged">
+                                        <ComboBoxItem Tag="Recent" Content="Recent / 最近优先"/>
+                                        <ComboBoxItem Tag="Keyword" Content="Keyword / 关键词"/>
+                                        <ComboBoxItem Tag="Vector" Content="Vector / 向量"/>
+                                        <ComboBoxItem Tag="Hybrid" Content="Hybrid / 混合"/>
+                                    </ComboBox>
+                                    <TextBlock Text="{Binding MemoryBankRetrievalPoolSizeLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldLabelStyle}"/>
+                                    <TextBox x:Name="TxtMemoryBankPoolSize"
+                                             Style="{StaticResource RoundedInputStyle}"
+                                             Margin="0,0,0,10"
+                                             LostFocus="TxtMemoryBankNumericOrModels_OnLostFocus"/>
+                                    <CheckBox x:Name="ChkMemoryBankVector"
+                                              Content="{Binding MemoryBankVectorEnableLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                              Margin="0,0,0,4"
+                                              Checked="ChkMemoryBankVector_OnChanged"
+                                              Unchecked="ChkMemoryBankVector_OnChanged"/>
+                                    <TextBlock Text="{Binding MemoryBankVectorHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,0,0,8"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding MemoryBankEmbeddingModelComboLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldLabelStyle}"/>
+                                    <ComboBox x:Name="CmbMemoryBankEmbeddingModel"
+                                              DisplayMemberPath="Display"
+                                              SelectedValuePath="ProviderModelId"
+                                              Margin="0,0,0,10"
+                                              SelectionChanged="CmbMemoryBankEmbeddingModel_OnSelectionChanged"/>
+                                    <CheckBox x:Name="ChkMemoryBankDispatcher"
+                                              Content="{Binding MemoryBankDispatcherEnableLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                              Margin="0,0,0,4"
+                                              Checked="ChkMemoryBankDispatcher_OnChanged"
+                                              Unchecked="ChkMemoryBankDispatcher_OnChanged"/>
+                                    <TextBlock Text="{Binding MemoryBankDispatcherRoutingExcludedHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,0,0,4"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding MemoryBankDispatcherHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,0,0,8"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding MemoryBankDispatcherModelComboLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldLabelStyle}"/>
+                                    <ComboBox x:Name="CmbMemoryBankDispatcherModel"
+                                              DisplayMemberPath="Display"
+                                              SelectedValuePath="ProviderModelId"
+                                              Margin="0,0,0,8"
+                                              SelectionChanged="CmbMemoryBankDispatcherModel_OnSelectionChanged"/>
+                                    <TextBlock Text="{Binding MemoryBankDispatcherMaxTokensLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldLabelStyle}"/>
+                                    <TextBox x:Name="TxtMemoryBankDispatcherMaxTokens"
+                                             Style="{StaticResource RoundedInputStyle}"
+                                             Margin="0,0,0,10"
+                                             LostFocus="TxtMemoryBankNumericOrModels_OnLostFocus"/>
+                                    <TextBlock Text="{Binding MemoryBankSidecarStatsTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldLabelStyle}"
+                                               Margin="0,4,0,4"/>
+                                    <TextBlock x:Name="TxtMemoryBankSidecarStats"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,6"/>
+                                    <Button x:Name="BtnMemoryBankSidecarStatsRefresh"
+                                            Content="{Binding MemoryBankSidecarStatsRefresh, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                            Click="BtnMemoryBankSidecarStatsRefresh_OnClick"
+                                            Padding="12,6"
+                                            HorizontalAlignment="Left"
+                                            Margin="0,0,0,10"/>
+                                    <Button x:Name="BtnClearMemoryBank"
+                                            Content="{Binding MemoryBankClearButton, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                            Click="BtnClearMemoryBank_OnClick"
+                                            Padding="12,8"
+                                            HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding DataBackupRestore, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource CardTitleStyle}"/>
+
+                                    <CheckBox x:Name="ChkAutoBackup"
+                                              Content="{Binding AutoBackupEnabled, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                              Margin="0,16,0,12"
+                                              Checked="ChkAutoBackup_OnChanged"
+                                              Unchecked="ChkAutoBackup_OnChanged"/>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="240"/>
+                                            <ColumnDefinition Width="180"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding AutoBackupInterval, Source={x:Static l10n:LocalizedStrings.Instance}}" Style="{StaticResource FieldLabelStyle}"/>
+                                        <ComboBox x:Name="CmbBackupInterval"
+                                                  Grid.Column="1"
+                                                  Width="120"
+                                                  HorizontalAlignment="Left"
+                                                  SelectionChanged="CmbBackupInterval_OnSelectionChanged">
+                                            <ComboBoxItem Content="15" Tag="15"/>
+                                            <ComboBoxItem Content="30" Tag="30"/>
+                                            <ComboBoxItem Content="60" Tag="60"/>
+                                            <ComboBoxItem Content="120" Tag="120"/>
+                                        </ComboBox>
+                                    </Grid>
+
+                                    <TextBlock Text="{Binding BackupFolderLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldLabelStyle}"
+                                               Margin="0,16,0,4"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtBackupFolder"
+                                                 Style="{StaticResource RoundedInputStyle}"
+                                                 LostFocus="TxtBackupFolder_OnLostFocus"/>
+                                        <Button x:Name="BtnBrowseBackupFolder"
+                                                Grid.Column="1"
+                                                Content="{Binding Browse, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                Margin="8,0,0,0"
+                                                Padding="10,6"
+                                                Click="BtnBrowseBackupFolder_OnClick"/>
+                                        <Button x:Name="BtnResetBackupFolder"
+                                                Grid.Column="2"
+                                                Content="{Binding UseDefaultFolder, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                Margin="8,0,0,0"
+                                                Padding="10,6"
+                                                Click="BtnResetBackupFolder_OnClick"/>
+                                    </Grid>
+                                    <TextBlock Text="{Binding BackupFolderHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,6,0,0"/>
+                                    <TextBlock x:Name="TxtBackupFolderEffective"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,6,0,0"/>
+
+                                    <WrapPanel Margin="0,16,0,0">
+                                        <Button x:Name="BtnBackup"
+                                                Content="{Binding Backup, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                Click="BtnBackup_OnClick"
+                                                Padding="12,8"
+                                                Margin="0,0,12,0"/>
+                                        <Button x:Name="BtnRestore"
+                                                Content="{Binding Restore, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                Click="BtnRestore_OnClick"
+                                                Padding="12,8"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding ClearAllUsageLogs, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource CardTitleStyle}"/>
+                                    <TextBlock Text="{Binding ClearAllUsageLogsHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,8,0,12"/>
+                                    <Button x:Name="BtnClearAllUsage"
+                                            Content="{Binding ClearAllUsageLogs, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                            Click="BtnClearAllUsage_OnClick"
+                                            Padding="12,8"
+                                            HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding ModelCatalogSyncTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource CardTitleStyle}"/>
+                                    <TextBlock Text="{Binding ModelCatalogSyncHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource FieldHintStyle}"
+                                               Margin="0,6,0,12"/>
+                                    <CheckBox x:Name="ChkAutoRefreshProviderModels"
+                                              Content="{Binding AutoRefreshProviderModelsLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                              Checked="ModelCatalogRefresh_OnChanged"
+                                              Unchecked="ModelCatalogRefresh_OnChanged"
+                                              Margin="0,0,0,12"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="24"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding ProviderModelRefreshStartupDelaySecondsLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                   Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtProviderModelRefreshStartupDelaySeconds"
+                                                 Grid.Column="1"
+                                                 Width="120"
+                                                 HorizontalAlignment="Left"
+                                                 Style="{StaticResource RoundedInputStyle}"
+                                                 LostFocus="ModelCatalogRefresh_OnLostFocus"/>
+                                        <TextBlock Grid.Column="3"
+                                                   Text="{Binding ProviderModelRefreshIntervalHoursLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                   Style="{StaticResource FieldLabelStyle}"/>
+                                        <TextBox x:Name="TxtProviderModelRefreshIntervalHours"
+                                                 Grid.Column="4"
+                                                 Width="120"
+                                                 HorizontalAlignment="Left"
+                                                 Style="{StaticResource RoundedInputStyle}"
+                                                 LostFocus="ModelCatalogRefresh_OnLostFocus"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource SettingsCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding UpdateSectionTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                               Style="{StaticResource CardTitleStyle}"/>
+                                    <WrapPanel Margin="0,16,0,0">
+                                        <Button x:Name="BtnLocalUpdate"
+                                                Content="{Binding LocalUpdate, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                Click="BtnLocalUpdate_OnClick"
+                                                Padding="12,8"
+                                                Margin="0,0,12,0"/>
+                                        <Button x:Name="BtnOnlineUpdate"
+                                                Content="{Binding OnlineUpdate, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                Click="BtnOnlineUpdate_OnClick"
+                                                Padding="12,8"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

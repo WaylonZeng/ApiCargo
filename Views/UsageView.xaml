@@ -1,0 +1,564 @@
+<UserControl x:Class="ApiCargo.Views.UsageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:l10n="clr-namespace:ApiCargo.Resources"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             mc:Ignorable="d" d:DesignHeight="760" d:DesignWidth="1100">
+    <Grid Background="{StaticResource PrimaryBgBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0"
+                        Padding="18,16"
+                        Background="{StaticResource CardBgBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource CardRadius}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Text="{Binding UsageStatsTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource PrimaryTextBrush}"/>
+                            <TextBlock x:Name="TxtRangeSummary"
+                                       Margin="0,6,0,0"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                            <Border Background="{StaticResource PrimaryBgBrush}"
+                                    BorderBrush="{StaticResource BorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="20"
+                                    Padding="12,4"
+                                    Margin="0,0,0,8">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="RbToday"
+                                                 GroupName="Range"
+                                                 Margin="0,0,8,0"
+                                                 VerticalAlignment="Center"
+                                                 Checked="Range_OnChecked"
+                                                 Content="{Binding Today, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                 IsChecked="True"/>
+                                    <RadioButton x:Name="RbWeek"
+                                                 GroupName="Range"
+                                                 Margin="8,0"
+                                                 VerticalAlignment="Center"
+                                                 Checked="Range_OnChecked"
+                                                 Content="{Binding ThisWeek, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                    <RadioButton x:Name="RbMonth"
+                                                 GroupName="Range"
+                                                 Margin="8,0,0,0"
+                                                 VerticalAlignment="Center"
+                                                 Checked="Range_OnChecked"
+                                                 Content="{Binding ThisMonth, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock Text="{Binding UpdatedAt, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                           FontSize="11"
+                                           Foreground="{StaticResource SecondaryTextBrush}"/>
+                                <TextBlock x:Name="TxtLastUpdateTime"
+                                           Margin="4,0,0,0"
+                                           FontSize="11"
+                                           Foreground="{StaticResource SecondaryTextBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Row="1" Margin="0,16,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Margin="0,0,8,0"
+                            Padding="16"
+                            Background="{StaticResource CardBgBrush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource CardRadius}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding TotalCostLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       FontSize="12"/>
+                            <TextBlock x:Name="TxtCost"
+                                       Margin="0,6,0,0"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource PrimaryTextBrush}"/>
+                            <TextBlock x:Name="TxtCostSub"
+                                       Margin="0,4,0,0"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            Margin="8,0"
+                            Padding="16"
+                            Background="{StaticResource CardBgBrush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource CardRadius}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding RequestCountLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       FontSize="12"/>
+                            <TextBlock x:Name="TxtRequests"
+                                       Margin="0,6,0,0"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource PrimaryTextBrush}"/>
+                            <TextBlock x:Name="TxtRequestsSub"
+                                       Margin="0,4,0,0"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2"
+                            Margin="8,0"
+                            Padding="16"
+                            Background="{StaticResource CardBgBrush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource CardRadius}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding InputTokensLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       FontSize="12"/>
+                            <TextBlock x:Name="TxtInputTokens"
+                                       Margin="0,6,0,0"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource PrimaryTextBrush}"/>
+                            <TextBlock x:Name="TxtInputTokensSub"
+                                       Margin="0,4,0,0"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="3"
+                            Margin="8,0,0,0"
+                            Padding="16"
+                            Background="{StaticResource CardBgBrush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource CardRadius}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding OutputTokensLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       FontSize="12"/>
+                            <TextBlock x:Name="TxtOutputTokens"
+                                       Margin="0,6,0,0"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource PrimaryTextBrush}"/>
+                            <TextBlock x:Name="TxtOutputTokensSub"
+                                       Margin="0,4,0,0"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="2" Margin="0,16,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.4*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Margin="0,0,10,0"
+                            Padding="16"
+                            Background="{StaticResource CardBgBrush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource CardRadius}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding TokenTrend, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryTextBrush}"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,12,0">
+                                        <Ellipse Width="8" Height="8" Fill="#34C759" Margin="0,0,6,0"/>
+                                        <TextBlock Text="{Binding InputLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                   FontSize="11"
+                                                   Foreground="{StaticResource SecondaryTextBrush}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Fill="#FF9500" Margin="0,0,6,0"/>
+                                        <TextBlock Text="{Binding OutputLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                                   FontSize="11"
+                                                   Foreground="{StaticResource SecondaryTextBrush}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Grid.Row="1" Margin="0,12,0,0">
+                                <ScrollViewer x:Name="TrendChartScrollViewer"
+                                              HorizontalScrollBarVisibility="Auto"
+                                              VerticalScrollBarVisibility="Disabled"
+                                              CanContentScroll="False"
+                                              PanningMode="HorizontalOnly"
+                                              PreviewMouseWheel="TrendChartScrollViewer_OnPreviewMouseWheel">
+                                    <Grid x:Name="TrendChartContent"
+                                          Width="420"
+                                          MinHeight="260">
+                                        <lvc:CartesianChart x:Name="TokenChart"
+                                                            Background="Transparent"
+                                                            ZoomMode="None"
+                                                            TooltipPosition="Top"/>
+                                    </Grid>
+                                </ScrollViewer>
+                                <TextBlock x:Name="TxtNoTrendData"
+                                           Visibility="Collapsed"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           IsHitTestVisible="False"
+                                           Foreground="{StaticResource SecondaryTextBrush}"
+                                           Text="{Binding NoUsageRowsHint, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Column="1" Margin="10,0,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0"
+                                Padding="16"
+                                Background="{StaticResource CardBgBrush}"
+                                BorderBrush="{StaticResource BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource CardRadius}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="{Binding UsageHealthTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryTextBrush}"/>
+                                <Grid Grid.Row="1" Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Border Grid.Row="0" Grid.Column="0" Margin="0,0,6,8" Padding="12" Background="{StaticResource PrimaryBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding SuccessRateLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="12"/>
+                                            <TextBlock x:Name="TxtSuccessRate" Margin="0,4,0,0" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Row="0" Grid.Column="1" Margin="6,0,0,8" Padding="12" Background="{StaticResource PrimaryBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding CacheHitRateLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="12"/>
+                                            <TextBlock x:Name="TxtCacheHitRate" Margin="0,4,0,0" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Row="1" Grid.Column="0" Margin="0,0,6,8" Padding="12" Background="{StaticResource PrimaryBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding ErrorRequestsLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="12"/>
+                                            <TextBlock x:Name="TxtErrorRequests" Margin="0,4,0,0" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Row="1" Grid.Column="1" Margin="6,0,0,8" Padding="12" Background="{StaticResource PrimaryBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding TimeoutRequestsLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="12"/>
+                                            <TextBlock x:Name="TxtTimeoutRequests" Margin="0,4,0,0" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Row="2" Grid.Column="0" Margin="0,0,6,0" Padding="12" Background="{StaticResource PrimaryBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding AvgLatencyLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="12"/>
+                                            <TextBlock x:Name="TxtAvgLatency" Margin="0,4,0,0" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Row="2" Grid.Column="1" Margin="6,0,0,0" Padding="12" Background="{StaticResource PrimaryBgBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding AvgCostPerRequestLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="12"/>
+                                            <TextBlock x:Name="TxtAvgCostPerRequest" Margin="0,4,0,0" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Row="1"
+                                Margin="0,16,0,0"
+                                Padding="16"
+                                Background="{StaticResource CardBgBrush}"
+                                BorderBrush="{StaticResource BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource CardRadius}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="{Binding ProviderDistribution, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryTextBrush}"/>
+                                <Grid Grid.Row="1" Margin="0,12,0,0">
+                                    <lvc:PieChart x:Name="ProviderPieChart"
+                                                  Background="Transparent"
+                                                  TooltipPosition="Top"
+                                                  LegendPosition="Right"/>
+                                    <TextBlock x:Name="TxtNoPieData"
+                                               Visibility="Collapsed"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Foreground="{StaticResource SecondaryTextBrush}"
+                                               Text="{Binding NoUsageRowsHint, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <Grid Grid.Row="3" Margin="0,16,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Margin="0,0,10,0"
+                            Padding="16"
+                            Background="{StaticResource CardBgBrush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource CardRadius}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="140"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding TopProvidersTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryTextBrush}"/>
+                                <TextBlock Grid.Column="1"
+                                           Margin="0,0,8,0"
+                                           VerticalAlignment="Center"
+                                           Foreground="{StaticResource SecondaryTextBrush}"
+                                           Text="{Binding UsageSortByLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                <ComboBox x:Name="CmbProviderSort"
+                                          Grid.Column="2"
+                                          Padding="6,4"
+                                          SelectionChanged="CmbProviderSort_OnSelectionChanged">
+                                    <ComboBoxItem Tag="cost" IsSelected="True" Content="{Binding UsageSortByCost, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                    <ComboBoxItem Tag="requests" Content="{Binding UsageSortByRequests, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                    <ComboBoxItem Tag="tokens" Content="{Binding UsageSortByTokens, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                </ComboBox>
+                            </Grid>
+                            <Grid Grid.Row="1" Margin="0,12,0,0">
+                                <DataGrid x:Name="ProvidersGrid"
+                                          AutoGenerateColumns="False"
+                                          BorderThickness="0"
+                                          CanUserAddRows="False"
+                                          CanUserDeleteRows="False"
+                                          CanUserResizeRows="False"
+                                          GridLinesVisibility="Horizontal"
+                                          HeadersVisibility="Column"
+                                          IsReadOnly="True"
+                                          RowHeaderWidth="0">
+                                    <DataGrid.ColumnHeaderStyle>
+                                        <Style TargetType="DataGridColumnHeader">
+                                            <Setter Property="Background" Value="{StaticResource TableHeaderBrush}"/>
+                                            <Setter Property="Padding" Value="12,8"/>
+                                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+                                            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+                                        </Style>
+                                    </DataGrid.ColumnHeaderStyle>
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="#" Binding="{Binding Rank}" Width="50"/>
+                                        <DataGridTemplateColumn Header="{Binding TargetPlatform, Source={x:Static l10n:LocalizedStrings.Instance}}" Width="*">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Margin="0,4">
+                                                        <TextBlock Text="{Binding Name}" Foreground="{StaticResource PrimaryTextBrush}" FontWeight="SemiBold"/>
+                                                        <TextBlock Text="{Binding Subtitle}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="11" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTextColumn Header="{Binding ShareLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Binding="{Binding ShareDisplay}" Width="90"/>
+                                        <DataGridTextColumn Header="{Binding RequestCount, Source={x:Static l10n:LocalizedStrings.Instance}}" Binding="{Binding RequestCountDisplay}" Width="90"/>
+                                        <DataGridTextColumn Header="{Binding TotalTokensLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Binding="{Binding TokenDisplay}" Width="120"/>
+                                        <DataGridTextColumn Header="{Binding Cost, Source={x:Static l10n:LocalizedStrings.Instance}}" Binding="{Binding CostDisplay}" Width="110"/>
+                                        <DataGridTemplateColumn Header="{Binding ViewLogs, Source={x:Static l10n:LocalizedStrings.Instance}}" Width="72">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Padding="8,2"
+                                                            FontSize="11"
+                                                            Tag="{Binding}"
+                                                            Click="BtnProviderLogs_OnClick"
+                                                            Content="{Binding ViewLogs, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <TextBlock x:Name="TxtNoProviderRows"
+                                           Visibility="Collapsed"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Foreground="{StaticResource SecondaryTextBrush}"
+                                           Text="{Binding NoUsageRowsHint, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            Margin="10,0,0,0"
+                            Padding="16"
+                            Background="{StaticResource CardBgBrush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource CardRadius}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="140"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding TopSubKeysTitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryTextBrush}"/>
+                                <TextBlock Grid.Column="1"
+                                           Margin="0,0,8,0"
+                                           VerticalAlignment="Center"
+                                           Foreground="{StaticResource SecondaryTextBrush}"
+                                           Text="{Binding UsageSortByLabel, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                <ComboBox x:Name="CmbSubKeySort"
+                                          Grid.Column="2"
+                                          Padding="6,4"
+                                          SelectionChanged="CmbSubKeySort_OnSelectionChanged">
+                                    <ComboBoxItem Tag="cost" IsSelected="True" Content="{Binding UsageSortByCost, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                    <ComboBoxItem Tag="requests" Content="{Binding UsageSortByRequests, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                    <ComboBoxItem Tag="tokens" Content="{Binding UsageSortByTokens, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                </ComboBox>
+                            </Grid>
+                            <Grid Grid.Row="1" Margin="0,12,0,0">
+                                <DataGrid x:Name="SubKeysGrid"
+                                          AutoGenerateColumns="False"
+                                          BorderThickness="0"
+                                          CanUserAddRows="False"
+                                          CanUserDeleteRows="False"
+                                          CanUserResizeRows="False"
+                                          GridLinesVisibility="Horizontal"
+                                          HeadersVisibility="Column"
+                                          IsReadOnly="True"
+                                          RowHeaderWidth="0">
+                                    <DataGrid.ColumnHeaderStyle>
+                                        <Style TargetType="DataGridColumnHeader">
+                                            <Setter Property="Background" Value="{StaticResource TableHeaderBrush}"/>
+                                            <Setter Property="Padding" Value="12,8"/>
+                                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+                                            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+                                        </Style>
+                                    </DataGrid.ColumnHeaderStyle>
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="#" Binding="{Binding Rank}" Width="50"/>
+                                        <DataGridTemplateColumn Header="{Binding SubKey, Source={x:Static l10n:LocalizedStrings.Instance}}" Width="*">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Margin="0,4">
+                                                        <TextBlock Text="{Binding Name}" Foreground="{StaticResource PrimaryTextBrush}" FontWeight="SemiBold"/>
+                                                        <TextBlock Text="{Binding Subtitle}" Foreground="{StaticResource SecondaryTextBrush}" FontSize="11" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTextColumn Header="{Binding ShareLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Binding="{Binding ShareDisplay}" Width="90"/>
+                                        <DataGridTextColumn Header="{Binding RequestCount, Source={x:Static l10n:LocalizedStrings.Instance}}" Binding="{Binding RequestCountDisplay}" Width="90"/>
+                                        <DataGridTextColumn Header="{Binding TotalTokensLabel, Source={x:Static l10n:LocalizedStrings.Instance}}" Binding="{Binding TokenDisplay}" Width="120"/>
+                                        <DataGridTextColumn Header="{Binding Cost, Source={x:Static l10n:LocalizedStrings.Instance}}" Binding="{Binding CostDisplay}" Width="110"/>
+                                        <DataGridTemplateColumn Header="{Binding ViewLogs, Source={x:Static l10n:LocalizedStrings.Instance}}" Width="72">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Padding="8,2"
+                                                            FontSize="11"
+                                                            Tag="{Binding}"
+                                                            Click="BtnSubKeyLogs_OnClick"
+                                                            Content="{Binding ViewLogs, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <TextBlock x:Name="TxtNoSubKeyRows"
+                                           Visibility="Collapsed"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Foreground="{StaticResource SecondaryTextBrush}"
+                                           Text="{Binding NoUsageRowsHint, Source={x:Static l10n:LocalizedStrings.Instance}}"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

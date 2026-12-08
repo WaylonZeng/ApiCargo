@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Agent Hub - ApiCargo</title>
+  <style>
+    :root{--bg-primary:#0f1419;--bg-secondary:#1a1f2e;--bg-card:#242b3d;--text-primary:#e8eaed;--text-secondary:#9aa0a6;--accent:#4285f4;--success:#34a853;--warning:#fbbc04;--border:#3c4043}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;background:var(--bg-primary);color:var(--text-primary);padding:24px;min-height:100vh}
+    .container{max-width:1200px;margin:0 auto}
+    h1{font-size:24px;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:24px}
+    @media (max-width: 920px){.hero{grid-template-columns:1fr}}
+    .hero-card{background:linear-gradient(180deg, rgba(66,133,244,.10), rgba(255,255,255,.02));border:1px solid var(--border);border-radius:14px;padding:22px}
+    .hero-copy{color:var(--text-secondary);line-height:1.75;font-size:14px;margin-top:10px;max-width:60ch}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .ghost.primary-link{background:var(--accent);border-color:var(--accent);color:white}
+    .portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:24px}
+    @media (max-width: 920px){.portal-grid{grid-template-columns:1fr}}
+    .portal-card{background:var(--bg-secondary);border:1px solid var(--border);border-radius:14px;padding:18px}
+    .portal-card h2{font-size:18px;margin-bottom:10px}
+    .portal-card p{color:var(--text-secondary);font-size:13px;line-height:1.7;margin-bottom:14px}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
+    .stat-card{background:var(--bg-card);border-radius:10px;padding:18px;border:1px solid var(--border)}
+    .stat-card .label{color:var(--text-secondary);font-size:12px;margin-bottom:6px}
+    .stat-card .value{font-size:28px;font-weight:700}
+    .stat-card .value.success{color:var(--success)}
+    .stat-card .value.warning{color:var(--warning)}
+    .section{background:var(--bg-secondary);border-radius:12px;padding:20px;border:1px solid var(--border);margin-bottom:24px}
+    .section h2{font-size:16px;margin-bottom:16px}
+    .agent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+    .agent-card{background:var(--bg-card);border-radius:8px;padding:16px;border:1px solid var(--border)}
+    .agent-card:hover{border-color:var(--accent)}
+    .agent-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .agent-name{font-size:14px;font-weight:600}
+    .agent-id{font-size:11px;color:var(--text-secondary);font-family:Consolas,monospace}
+    .status-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:12px;font-size:11px}
+    .status-badge.online{background:rgba(52,168,83,0.15);color:var(--success)}
+    .status-badge.offline{background:rgba(154,160,166,0.15);color:var(--text-secondary)}
+    .status-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+    .empty{text-align:center;padding:40px;color:var(--text-secondary)}
+    .loading{text-align:center;padding:30px}
+    .spinner{width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 10px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .banner-error{background:rgba(234,67,53,0.12);border:1px solid #ea4335;color:#f28b82;padding:12px 16px;border-radius:8px;margin-bottom:20px;font-size:13px}
+    .task-table{width:100%;border-collapse:collapse;font-size:13px}
+    .task-table th,.task-table td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border)}
+    .task-table th{color:var(--text-secondary);font-weight:600;font-size:11px;text-transform:uppercase}
+    .mono{font-family:Consolas,monospace;font-size:11px;color:var(--text-secondary)}
+    button.ghost{background:transparent;border:1px solid var(--border);color:var(--text-primary);border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer}
+    button.ghost:hover{border-color:rgba(66,133,244,.65)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Agent Hub <span style="font-size:14px;font-weight:400;color:var(--text-secondary)">仪表盘</span></h1>
+    <div class="hero">
+      <div class="hero-card">
+        <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9cc2ff">Agent Control Center</div>
+        <div style="font-size:30px;font-weight:700;margin-top:10px">项目工作台已经独立出来了</div>
+        <div class="hero-copy">
+          这里的老仪表盘更适合看 Agent Hub 基础状态；真正的“主 Agent / 子 Agent / 任务树 / 指令面板”
+          现在已经放进新的项目工作台里。如果你要的是多 Agent 指挥视角，请直接进入 AI 管理中心。
+        </div>
+        <div class="hero-actions">
+          <button class="ghost primary-link" onclick="location.href='./management_center.html'">进入项目工作台</button>
+          <button class="ghost" onclick="load()">刷新当前仪表盘</button>
+        </div>
+      </div>
+      <div class="portal-card">
+        <h2>当前入口说明</h2>
+        <p>老首页保留是为了兼容第一代 AgentHub 的在线节点和任务概览；新的项目工作台已经是更接近你目标的主入口。</p>
+        <button class="ghost" onclick="location.href='./management_center.html#workspace'">打开 AI 管理中心</button>
+      </div>
+    </div>
+
+    <div class="portal-grid">
+      <div class="portal-card">
+        <h2>项目工作台</h2>
+        <p>主 Agent 自动规划、子 Agent 树、任务看板、最近活动、@子Agent 指令，都在这一层。</p>
+        <button class="ghost primary-link" onclick="location.href='./management_center.html#workspace'">直接进入</button>
+      </div>
+      <div class="portal-card">
+        <h2>运营概览</h2>
+        <p>Provider 健康、熔断、限流、问题请求、Trace 排障仍然保留在 AI 管理中心下半部分。</p>
+        <button class="ghost" onclick="location.href='./management_center.html#operations'">查看运营中心</button>
+      </div>
+    </div>
+    <div id="errBanner" class="banner-error" style="display:none"></div>
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <div style="color:var(--text-secondary)">加载中...</div>
+    </div>
+    <div id="main" style="display:none">
+      <div class="stats">
+        <div class="stat-card">
+          <div class="label">已注册 Agent</div>
+          <div class="value" id="statAgents">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">在线</div>
+          <div class="value success" id="statOnline">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">任务总数</div>
+          <div class="value" id="statTasks">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">进行中</div>
+          <div class="value warning" id="statRunning">0</div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>Agents</h2>
+        <div id="agentGrid" class="agent-grid"></div>
+      </div>
+      <div class="section">
+        <h2>最近任务</h2>
+        <div id="taskWrap"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var loading = document.getElementById('loading');
+      var main = document.getElementById('main');
+      var errBanner = document.getElementById('errBanner');
+
+      function showErr(msg) {
+        errBanner.textContent = msg;
+        errBanner.style.display = 'block';
+        loading.style.display = 'none';
+        main.style.display = 'block';
+      }
+
+      function esc(s) {
+        if (s == null) return '';
+        var d = document.createElement('div');
+        d.textContent = s;
+        return d.innerHTML;
+      }
+
+      function load() {
+        errBanner.style.display = 'none';
+        loading.style.display = 'block';
+        main.style.display = 'none';
+
+        Promise.all([
+          fetch('/api/agents').then(function (r) { return r.json(); }),
+          fetch('/api/tasks').then(function (r) { return r.json(); })
+        ]).then(function (results) {
+          var agentsRes = results[0];
+          var tasksRes = results[1];
+          if (!agentsRes.success || !tasksRes.success) {
+            showErr('无法读取 API：' + (agentsRes.error || tasksRes.error || '未知错误'));
+            return;
+          }
+          var agents = agentsRes.data || [];
+          var tasks = tasksRes.data || [];
+
+          document.getElementById('statAgents').textContent = agents.length;
+          document.getElementById('statOnline').textContent = agents.filter(function (a) {
+            return a.status === 'online';
+          }).length;
+          document.getElementById('statTasks').textContent = tasks.length;
+          document.getElementById('statRunning').textContent = tasks.filter(function (t) {
+            return t.status === 'running' || t.status === 'pending';
+          }).length;
+
+          var grid = document.getElementById('agentGrid');
+          if (agents.length === 0) {
+            grid.innerHTML = '<div class="empty" style="grid-column:1/-1">暂无 Agent。可通过 POST /api/agents/register 注册。</div>';
+          } else {
+            grid.innerHTML = agents.map(function (a) {
+              var online = a.status === 'online';
+              return '<div class="agent-card">' +
+                '<div class="agent-header">' +
+                '<span class="agent-name">' + esc(a.name) + '</span>' +
+                '<span class="status-badge ' + (online ? 'online' : 'offline') + '">' +
+                '<span class="status-dot"></span>' + esc(a.status || 'offline') + '</span></div>' +
+                '<div class="agent-id">' + esc(a.id) + '</div>' +
+                '<div style="margin-top:8px;font-size:12px;color:var(--text-secondary)">活跃任务：' + (Number(a.activeTasks) || 0) + '</div>' +
+                '</div>';
+            }).join('');
+          }
+
+          var recent = tasks.slice().sort(function (a, b) {
+            return (b.createdAt || '').localeCompare(a.createdAt || '');
+          }).slice(0, 20);
+          var tw = document.getElementById('taskWrap');
+          if (recent.length === 0) {
+            tw.innerHTML = '<div class="empty">暂无任务记录。</div>';
+          } else {
+            tw.innerHTML = '<table class="task-table"><thead><tr><th>任务 ID</th><th>状态</th><th>优先级</th><th>指派</th><th>创建时间</th></tr></thead><tbody>' +
+              recent.map(function (t) {
+                return '<tr><td class="mono">' + esc(t.taskId) + '</td><td>' + esc(t.status) + '</td><td>' + esc(String(t.priority)) + '</td><td class="mono">' + esc(t.assignedAgentId || '—') + '</td><td class="mono">' + esc(t.createdAt || '') + '</td></tr>';
+              }).join('') + '</tbody></table>';
+          }
+
+          loading.style.display = 'none';
+          main.style.display = 'block';
+        }).catch(function (e) {
+          showErr('无法连接到 Agent Hub API（请确认服务已在本机端口启动）：' + (e.message || String(e)));
+        });
+      }
+
+      load();
+      setInterval(load, 15000);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<Window x:Class="ApiCargo.Views.SubKeyGenerateWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l10n="clr-namespace:ApiCargo.Resources"
+        Title="{Binding Generate, Source={x:Static l10n:LocalizedStrings.Instance}}"
+        Width="600"
+        Height="700"
+        MinWidth="520"
+        MinHeight="640"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource PrimaryBgBrush}"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Margin="0,0,0,14">
+            <StackPanel>
+                <Border Style="{StaticResource AppCardStyle}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Generate, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                   Style="{StaticResource PageTitleTextStyle}"/>
+                        <TextBlock Text="{Binding SubKeyGenerateHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                   Style="{StaticResource PageSubtitleTextStyle}"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource AppCardStyle}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="{Binding NameForId, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                   Style="{StaticResource FieldLabelTextStyle}"
+                                   Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtName" Margin="0,0,0,14"/>
+
+                        <TextBlock Text="{Binding MonthlyQuotaOptional, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                   Style="{StaticResource FieldLabelTextStyle}"
+                                   Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtQuota"
+                                 ToolTip="{Binding MonthlyQuotaOptional, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                 Margin="0,0,0,14"/>
+
+                        <TextBlock Text="{Binding DailyTokenQuotaOptional, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                   Style="{StaticResource FieldLabelTextStyle}"
+                                   Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtDailyTokenQuota" Margin="0,0,0,14"/>
+
+                        <TextBlock Text="{Binding MonthlyTokenQuotaOptional, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                   Style="{StaticResource FieldLabelTextStyle}"
+                                   Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtMonthlyTokenQuota"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource AppCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding AllowedPlatformsDesc, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                   Style="{StaticResource SectionTitleTextStyle}"/>
+                        <TextBlock Text="{Binding SubKeyGenerateProvidersHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                   Style="{StaticResource FieldHintTextStyle}"
+                                   Margin="0,6,0,12"/>
+                        <ListBox x:Name="ProviderList"
+                                 MinHeight="180"
+                                 SelectionMode="Multiple"
+                                 DisplayMemberPath="Name"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="1" Style="{StaticResource AppCardStyle}" Padding="14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0"
+                           Text="{Binding SubKeyGenerateFooterHint, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,0,16,0"
+                           Foreground="{StaticResource SecondaryTextBrush}"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="BtnGenerate"
+                            Content="{Binding Generate, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                            IsDefault="True"
+                            Click="BtnGenerate_OnClick"
+                            Style="{StaticResource AccentButtonStyle}"
+                            MinWidth="110"
+                            Margin="0,0,8,0"/>
+                    <Button x:Name="BtnCancel"
+                            Content="{Binding Cancel, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                            MinWidth="96"
+                            IsCancel="True"
+                            Click="BtnCancel_OnClick"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

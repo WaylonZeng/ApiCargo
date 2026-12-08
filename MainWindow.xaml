@@ -1,0 +1,171 @@
+﻿<Window x:Class="ApiCargo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:l10n="clr-namespace:ApiCargo.Resources"
+        mc:Ignorable="d"
+        Icon="Assets/apicargo.ico"
+        Title="{Binding AppName, Source={x:Static l10n:LocalizedStrings.Instance}}"
+        Height="760"
+        Width="1240"
+        MinHeight="560"
+        MinWidth="900"
+        Background="{StaticResource PrimaryBgBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Margin="16,16,16,0"
+                Padding="22,18"
+                Background="{StaticResource ShellBgBrush}"
+                BorderBrush="{StaticResource ShellStrokeBrush}"
+                BorderThickness="1"
+                CornerRadius="22">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0" Margin="0,0,24,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Width="46"
+                            Height="46"
+                            CornerRadius="14"
+                            Background="#FFFFFF"
+                            BorderBrush="#D6E1EA"
+                            BorderThickness="1"
+                            Padding="3">
+                        <Image Source="Assets/ApiCargoMark.png"
+                               Stretch="Uniform"
+                               SnapsToDevicePixels="True"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding AppName, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"/>
+                        <TextBlock Text="{Binding ShellWorkspaceSubtitle, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                   Margin="0,3,0,0"
+                                   Foreground="{StaticResource ShellMutedBrush}"
+                                   FontSize="12"/>
+                    </StackPanel>
+                </Grid>
+
+                <Border Grid.Column="1"
+                        HorizontalAlignment="Center"
+                        Padding="8"
+                        Background="#121E31"
+                        BorderBrush="#25344A"
+                        BorderThickness="1"
+                        CornerRadius="18">
+                    <WrapPanel VerticalAlignment="Center">
+                        <Button x:Name="NavProviders"
+                                Tag="Providers"
+                                Content="{Binding NavProviders, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                Click="NavButton_OnClick"
+                                Style="{StaticResource ShellNavButtonStyle}"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="NavSubKeys"
+                                Tag="SubKeys"
+                                Content="{Binding NavSubKeys, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                Click="NavButton_OnClick"
+                                Style="{StaticResource ShellNavButtonStyle}"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="NavUsage"
+                                Tag="Usage"
+                                Content="{Binding NavUsage, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                Click="NavButton_OnClick"
+                                Style="{StaticResource ShellNavButtonStyle}"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="NavLogs"
+                                Tag="Logs"
+                                Content="{Binding NavLogs, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                Click="NavButton_OnClick"
+                                Style="{StaticResource ShellNavButtonStyle}"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="NavSettings"
+                                Tag="Settings"
+                                Content="{Binding NavSettings, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                Click="NavButton_OnClick"
+                                Style="{StaticResource ShellNavButtonStyle}"/>
+                    </WrapPanel>
+                </Border>
+
+                <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                    <WrapPanel HorizontalAlignment="Right" Margin="0,0,0,10">
+                        <Border x:Name="StatusBadge"
+                                Style="{StaticResource BadgeStyle}"
+                                Background="#123F31"
+                                BorderBrush="#1D7257"
+                                Margin="0,0,8,0"
+                                ToolTip="{Binding ProxyServiceStatusHint, Source={x:Static l10n:LocalizedStrings.Instance}}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="8" Height="8" Fill="White" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="StatusText"
+                                           Margin="8,0,0,0"
+                                           Foreground="White"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Button x:Name="BtnStartProxy"
+                                Visibility="Collapsed"
+                                Click="BtnStartProxy_OnClick"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Margin="0,0,8,0"/>
+
+                        <Border x:Name="ApiStatusBadge"
+                                Style="{StaticResource BadgeStyle}"
+                                Background="#182436"
+                                BorderBrush="#31445F"
+                                ToolTip="{Binding LocalApiReachabilityHint, Source={x:Static l10n:LocalizedStrings.Instance}}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="8" Height="8" Fill="{StaticResource ShellMutedBrush}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="ApiStatusText"
+                                           Margin="8,0,0,0"
+                                           Foreground="White"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+
+                    <WrapPanel HorizontalAlignment="Right">
+                        <Button x:Name="BtnLockUnlock"
+                                Visibility="Collapsed"
+                                Click="BtnLockUnlock_OnClick"
+                                Style="{StaticResource ShellGhostButtonStyle}"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="BtnFeedback"
+                                Content="{Binding ReportFeedback, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                Click="BtnFeedback_OnClick"
+                                Style="{StaticResource ShellGhostButtonStyle}"
+                                Margin="0,0,8,0"/>
+                        <Button x:Name="BtnAbout"
+                                Content="{Binding About, Source={x:Static l10n:LocalizedStrings.Instance}}"
+                                Click="BtnAbout_OnClick"
+                                Style="{StaticResource ShellGhostButtonStyle}"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ContentControl x:Name="ContentArea"
+                        Grid.Row="1"
+                        Margin="16,16,16,16"/>
+    </Grid>
+</Window>
+

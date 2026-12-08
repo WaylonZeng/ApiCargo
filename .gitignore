@@ -1,0 +1,42 @@
+# Build
+bin/
+obj/
+publish/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+*.log
+
+# NuGet (paths in assets can contain machine username)
+project.lock.json
+*.nuget.dgspec.json
+project.assets.json
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.rsuser
+
+# User data (do not ship)
+*.db
+*.db-shm
+*.db-wal
+master.key
+**/LocalAppData/**
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pfx
+*.snk
+
+# OS / tooling
+Thumbs.db
+Desktop.ini
+*.bak
+coverage/
+TestResults/

@@ -1,0 +1,50 @@
+ApiCargo 使用的第三方组件及其授权声明
+========================================
+
+本软件包含以下按各自授权条款使用的第三方组件。其著作权与授权条款由各权利人保留，不因本软件的分发而转移。
+
+1. Microsoft.Data.Sqlite
+   - 授权：Apache License 2.0
+   - 用途：SQLite 数据库访问
+   - 项目：https://github.com/dotnet/efcore
+   - Apache 2.0 全文：https://opensource.org/licenses/Apache-2.0
+
+2. System.Security.Cryptography.ProtectedData (.NET)
+   - 授权：MIT License
+   - 用途：敏感数据保护
+
+3. Microsoft.AspNetCore.App / .NET Runtime
+   - 授权：MIT License
+   - 用途：HTTP 代理服务（Kestrel）
+   - 授权说明：https://dotnet.microsoft.com/dotnet_library_license
+
+4. LiveChartsCore.SkiaSharpView.WPF
+   - 授权：MIT License
+   - 用途：用量图表（WPF）
+   - 项目：https://github.com/beto-rodriguez/LiveCharts2
+
+5. Microsoft.ML.Tokenizers
+   - 授权：MIT License
+   - 用途：Token 估算
+   - 项目：https://github.com/dotnet/machinelearning
+
+6. Microsoft.Web.WebView2
+   - 授权：Microsoft 软件许可条款（随运行时分发）
+   - 用途：嵌入式 Web 视图
+   - 说明：https://developer.microsoft.com/microsoft-edge/webview2/
+
+7. System.IO.Hashing
+   - 授权：MIT License
+   - 用途：哈希与缓存键
+
+8. System.Drawing.Common
+   - 授权：MIT License
+   - 用途：图像处理（图标等）
+
+9. SkiaSharp（经 LiveCharts 传递依赖）
+   - 授权：MIT License
+   - 项目：https://github.com/mono/SkiaSharp
+
+本软件界面与文档中提及的 OpenAI、Anthropic、Google、Meta、Mistral、Cohere、xAI、DeepSeek 等名称及其商标归各自权利人所有。本产品与上述公司无隶属或授权关系，仅提供可连接至其公开 API 的技术工具。
+
+本项目源代码在 MIT License 下分发，详见仓库根目录 LICENSE 文件。
